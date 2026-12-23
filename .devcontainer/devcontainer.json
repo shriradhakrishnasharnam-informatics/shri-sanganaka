@@ -1,0 +1,32 @@
+{
+  "name": "Shri Sanganaka — User-Owned Cloud PC",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "forwardPorts": [8080, 3000, 8006],
+  "portsAttributes": {
+    "8080": {
+      "label": "Shri Sanganaka Offline Web PC (PWA)",
+      "onAutoForward": "notify"
+    },
+    "3000": {
+      "label": "Cloud Ubuntu XFCE Linux Desktop (Webtop)",
+      "onAutoForward": "notify"
+    },
+    "8006": {
+      "label": "Cloud Windows 10/11 Desktop (noVNC)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash -c 'echo \"\"; echo \"================================================================\"; echo \"  Shri Sanganaka (श्री सङ्गणक | श्री सङ्गणकः)\"; echo \"  User-Owned Cloud PC Workspace — Zero Hosting, Your Own Quota\"; echo \"================================================================\"; echo \"\"; echo \"1) Serve the Offline Browser PC (PWA + WASM) on port 8080:\"; echo \"   python3 -m http.server 8080\"; echo \"\"; echo \"2) Boot lightweight Ubuntu XFCE Linux Desktop (port 3000):\"; echo \"   cp -n .env.example .env && docker compose -f docker/linux-desktop.yml --env-file .env up -d\"; echo \"\"; echo \"3) Boot Windows 10/11 Desktop (port 8006 — check free disk first!):\"; echo \"   bash scripts/setup-docker-storage.sh --check\"; echo \"   cp -n .env.example .env && docker compose -f docker/windows.yml --env-file .env up -d\"; echo \"\"; echo \"Tip: Keep .env private (gitignored). Stop this Codespace when idle\"; echo \"to preserve your personal free GitHub Codespaces core-hours quota.\"; echo \"================================================================\"; echo \"\"'",
+  "remoteUser": "vscode"
+}

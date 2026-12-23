@@ -1,0 +1,22 @@
+{
+  "name": "Shri Sanganaka — Persistent Personal Computer",
+  "short_name": "Shri Sanganaka",
+  "description": "Offline-first dual-mode Persistent Browser Desktop OS (PWA + WebAssembly) and User-Owned Cloud Windows/Linux PC launcher in Hindi, English, and Classical Sanskrit.",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1E1614",
+  "theme_color": "#D84315",
+  "categories": ["utilities", "productivity", "developer tools"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

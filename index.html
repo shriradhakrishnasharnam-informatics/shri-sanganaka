@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+ * Shriradhakrishnasharnam Informatics — Shri Software Ecosystem
+ * Copyright (C) 2026 B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
+-->
+<html lang="en" data-theme="dark" data-wallpaper="saffron-dawn" data-fontsize="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#D84315" />
+  <meta name="description" content="Shri Sanganaka (श्री सङ्गणक | श्री सङ्गणकः) — Offline-first Persistent Browser Desktop OS (PWA + WebAssembly) and User-Owned Cloud Windows 10/11 &amp; Linux PC launcher in Hindi, English, and Classical Sanskrit." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shri Sanganaka — Persistent Personal Computer" />
+  <meta property="og:description" content="100% offline-first Persistent Browser Desktop OS (PWA + WebAssembly) &amp; user-owned Cloud Windows/Linux PC launcher in Hindi, English, and Classical Sanskrit." />
+  <meta property="og:url" content="https://shriradhakrishnasharnam-informatics.github.io/shri-sanganaka/" />
+  <title>Shri Sanganaka — Persistent Personal Computer</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="os-root" class="os-root">
+    <!-- Desktop Surface -->
+    <main id="desktop" class="desktop" aria-label="Desktop workspace">
+      <div class="desktop-branding" aria-hidden="false">
+        <h1 id="desktop-hero-title" class="desktop-hero-title">Shri Sanganaka</h1>
+        <p id="desktop-hero-subtitle" class="desktop-hero-subtitle">Offline-First Persistent Personal Computer</p>
+      </div>
+
+      <div id="desktop-icons" class="desktop-icons" role="list"></div>
+
+      <!-- Subtle Localized Brand Attribution Strip on Desktop -->
+      <footer id="desktop-attribution" class="desktop-attribution">
+        <span id="attr-initiative">A Shriradhakrishnasharnam Informatics Initiative</span>
+        <span class="attr-sep" aria-hidden="true">•</span>
+        <a id="attr-source-link" href="https://github.com/Shriradhakrishnasharnam-Informatics/shri-sanganaka" target="_blank" rel="noopener noreferrer">Source Code (GNU AGPLv3)</a>
+      </footer>
+
+      <!-- Floating Window Layer -->
+      <div id="window-layer" class="window-layer"></div>
+    </main>
+
+    <!-- Start Menu Overlay -->
+    <section id="start-menu" class="start-menu" hidden aria-label="Start menu">
+      <div class="start-menu-header">
+        <img src="./favicon.svg" alt="" class="start-brand-icon" width="38" height="38" />
+        <div class="start-brand-text">
+          <div id="start-os-name" class="start-os-name">Shri Sanganaka</div>
+          <div id="start-os-tagline" class="start-os-tagline">PWA + WASM • Zero Telemetry</div>
+        </div>
+      </div>
+
+      <div class="start-search-wrap">
+        <input type="search" id="start-search" class="start-search" placeholder="Search apps and files..." autocomplete="off" />
+      </div>
+
+      <div class="start-section-label" id="start-pinned-label">Pinned Applications</div>
+      <div id="start-app-grid" class="start-app-grid"></div>
+
+      <div id="start-search-files" class="start-search-files" hidden>
+        <div class="start-section-label" id="start-files-label">Files</div>
+        <div id="start-files-list" class="start-files-list"></div>
+      </div>
+
+      <div class="start-menu-footer">
+        <div class="start-attribution">
+          <span id="start-attr-text">A Shriradhakrishnasharnam Informatics Initiative</span>
+          <a id="start-source-link" href="https://github.com/Shriradhakrishnasharnam-Informatics/shri-sanganaka" target="_blank" rel="noopener noreferrer">Source Code (GNU AGPLv3)</a>
+        </div>
+        <div class="start-footer-actions">
+          <button type="button" id="start-btn-settings" class="btn-icon-subtle" title="Settings">⚙️</button>
+          <button type="button" id="start-btn-taskmgr" class="btn-icon-subtle" title="Task Manager">📊</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Context Menu -->
+    <div id="context-menu" class="context-menu" role="menu" hidden></div>
+
+    <!-- Modal Dialog Container -->
+    <div id="modal-overlay" class="modal-overlay" hidden>
+      <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title"></h2>
+          <button type="button" id="modal-close" class="win-btn" aria-label="Close">×</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-footer" class="modal-footer"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Bottom Taskbar -->
+    <nav id="taskbar" class="taskbar" aria-label="Taskbar">
+      <div class="taskbar-left">
+        <button type="button" id="start-btn" class="start-btn" aria-expanded="false" aria-controls="start-menu" title="Start Menu">
+          <img src="./favicon.svg" alt="श्री" width="26" height="26" />
+          <span id="start-btn-label" class="start-btn-label">Start</span>
+        </button>
+      </div>
+
+      <div id="taskbar-windows" class="taskbar-windows" role="tablist" aria-label="Open windows"></div>
+
+      <div class="taskbar-right">
+        <span id="net-status-badge" class="status-badge" title="Network Status">
+          <span class="status-dot"></span>
+          <span id="net-status-text" class="status-text">Offline</span>
+        </span>
+
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="hi" title="हिन्दी">हि</button>
+          <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="sa" title="संस्कृतम्">सं</button>
+        </div>
+
+        <button type="button" id="theme-toggle-btn" class="taskbar-util-btn" title="Switch Theme (Light / Dark / Grayscale)" aria-label="Switch Theme">
+          <span id="theme-toggle-icon">◐</span>
+        </button>
+
+        <button type="button" id="taskbar-clock" class="taskbar-clock" title="Open Task Manager &amp; Clock">
+          <span id="clock-time" class="clock-time">00:00</span>
+          <span id="clock-date" class="clock-date">--</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hidden file input for global Snapshot Import -->
+  <input type="file" id="global-snapshot-input" accept=".json,.sanganaka.json,application/json" hidden />
+
+  <!-- Scripts (ordered, modular vanilla JS — zero build step) -->
+  <script src="./js/i18n.js"></script>
+  <script src="./js/wasm-demos.js"></script>
+  <script src="./js/vfs.js"></script>
+  <script src="./js/wm.js"></script>
+  <script src="./js/apps/explorer.js"></script>
+  <script src="./js/apps/terminal.js"></script>
+  <script src="./js/apps/editor.js"></script>
+  <script src="./js/apps/cloudpc.js"></script>
+  <script src="./js/apps/ecosystem.js"></script>
+  <script src="./js/apps/settings.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

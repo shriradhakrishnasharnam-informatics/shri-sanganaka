@@ -1,0 +1,39 @@
+# Shriradhakrishnasharnam Informatics — Shri Sanganaka
+# Copyright (C) 2026 B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Zero-Host User-Owned Ubuntu XFCE Linux Desktop (100% Open-Source, No OS License Required)
+# Lightweight alternative to Windows VMs for personal GitHub Codespaces or local Docker.
+#
+# Usage:
+#   cp .env.example .env   # optionally edit LINUX_USER / LINUX_PASSWORD
+#   docker compose -f docker/linux-desktop.yml --env-file .env up -d
+#
+# Access:
+#   HTTP (noVNC / KasmVNC): http://localhost:3000
+#   HTTPS:                  https://localhost:3001
+
+services:
+  ubuntu-xfce:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: shri-sanganaka-linux
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      PUID: "${PUID:-1000}"
+      PGID: "${PGID:-1000}"
+      TZ: "${TZ:-Asia/Kolkata}"
+      CUSTOM_USER: "${LINUX_USER:-shriuser}"
+      PASSWORD: "${LINUX_PASSWORD:-ChangeMeNow123!}"
+      TITLE: "Shri Sanganaka — Ubuntu XFCE"
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    volumes:
+      - linux-data:/config
+    shm_size: "1gb"
+    restart: unless-stopped
+
+volumes:
+  linux-data:
+    name: shri-sanganaka-linux-data

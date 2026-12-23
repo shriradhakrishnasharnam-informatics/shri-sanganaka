@@ -1,0 +1,32 @@
+# Never commit user credentials or local environment overrides
+.env
+.env.local
+.env.*.local
+*.env
+
+# Local Docker / VM persistent data directories
+windows-data/
+linux-data/
+storage/
+docker-data/
+*.iso
+*.img
+*.qcow2
+*.vhdx
+
+# Snapshots with personal files (if saved inside repo directory)
+*.sanganaka.json
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~
+.vscode/
+.idea/
+node_modules/
+
+# Keep local agent rule files private (never commit)
+AGENTS.md
+GEMINI.md

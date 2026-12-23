@@ -1,0 +1,44 @@
+# Shriradhakrishnasharnam Informatics — Shri Sanganaka
+# Copyright (C) 2026 B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Zero-Host User-Owned Windows 10 / 11 Container Configuration
+# Runs strictly on YOUR own Docker host or YOUR personal GitHub Codespaces quota.
+#
+# Usage:
+#   cp .env.example .env   # edit credentials & desired WINDOWS_VERSION (10 or 11)
+#   docker compose -f docker/windows.yml --env-file .env up -d
+#
+# Access:
+#   Browser (noVNC): http://localhost:8006
+#   RDP Client:      localhost:3389
+
+services:
+  windows:
+    image: dockurr/windows:latest
+    container_name: shri-sanganaka-windows
+    environment:
+      VERSION: "${WINDOWS_VERSION:-10}"
+      RAM_SIZE: "${RAM_SIZE:-4G}"
+      CPU_CORES: "${CPU_CORES:-2}"
+      DISK_SIZE: "${DISK_SIZE:-32G}"
+      USERNAME: "${USERNAME:-ShriUser}"
+      PASSWORD: "${PASSWORD:-ChangeMeNow123!}"
+      LANGUAGE: "${WINDOWS_LANGUAGE:-English}"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8006:8006"
+      - "3389:3389/tcp"
+      - "3389:3389/udp"
+    volumes:
+      - windows-data:/storage
+    stop_grace_period: 2m
+    restart: unless-stopped
+
+volumes:
+  windows-data:
+    name: shri-sanganaka-windows-data
