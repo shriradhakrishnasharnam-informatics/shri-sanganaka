@@ -20,7 +20,7 @@
 
 **Shri Sanganaka** is an open-source, privacy-first, zero-ad, zero-telemetry **dual-mode Persistent Personal Computer** created by **Shriradhakrishnasharnam Informatics**:
 
-- **Mode 1 — 100% Offline Browser Desktop OS (PWA + WebAssembly):** Hosted statically on GitHub Pages with IndexedDB persistent storage (`SRK_Sanganaka_FS`), multi-window desktop shell, File Explorer, Terminal + offline WebAssembly runner, multi-tab Code & Text Studio, Shri Ecosystem Launcher, Task Manager, and System Settings. Works offline on smartphones, 12-inch Android tablets, and desktops.
+- **Mode 1 — 100% Offline Browser Desktop OS (PWA + WebAssembly):** Hosted statically on GitHub Pages with IndexedDB persistent storage (`SRK_Sanganaka_FS`), multi-window desktop shell, File Explorer, Terminal + offline WebAssembly runner, multi-tab Code & Text Studio, Shri Ecosystem Launcher, Task Manager, and System Settings. Works offline on Smartphone, Tablet, Chromebook, Googlebook, Laptop, Desktop & Cloud.
 - **Mode 2 — User-Owned Cloud PC (Docker &amp; GitHub Codespaces):** Clean, transparent `docker/windows.yml`, `docker/linux-desktop.yml`, and `.devcontainer/devcontainer.json` configurations so you can boot full **Windows 10**, **Windows 11**, or **Ubuntu XFCE Linux** in your browser — strictly on your **own** GitHub account quota or local Docker host.
 
 ---
